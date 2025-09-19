@@ -1,0 +1,127 @@
+.fadeInContent {
+  opacity: 0;
+  animation: fadeInContent 0.8s ease forwards;
+  animation-delay: 0.3s; /* Wait until letter has opened */
+}
+
+.scrollContainer {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.scrollContainer::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.viewScrollContainer::-webkit-scrollbar {
+  width: 5.5px;
+}
+
+.viewScrollContainer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.viewScrollContainer::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.658); /* Light dot/line */
+  border-radius: 999px;
+}
+
+.editScrollContainer {
+  overflow: auto;
+  scrollbar-color: rgba(255, 255, 255, 0.658) transparent; /* Firefox */
+  scrollbar-width: thin; /* Firefox: makes scrollbar thin */
+}
+
+/* WebKit (Chrome, Safari, Edge) */
+.editScrollContainer::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.editScrollContainer::-webkit-scrollbar-thumb {
+  background-color: rgba(131, 131, 131, 0.658); /* Always visible thumb */
+  border-radius: 999px;
+}
+
+.editScrollContainer::-webkit-scrollbar-track {
+  background: transparent; /* Optional: keeps track invisible */
+}
+
+.envelopecontainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.5s ease forwards;
+  background: #dfdfdf;
+  padding: 0.75rem;
+  height: 370px;
+}
+
+.envelopeflap {
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 50px;
+  background: #e44134;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  z-index: 2;
+}
+
+.lettercontent {
+  width: 70vw;
+  height: 100%;
+  max-width: 500px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 30px;
+  z-index: 1;
+  transform: translateY(70px);
+  opacity: 0;
+  animation: slideLetterUp 0.25s ease-out forwards;
+}
+
+.viewlettercontent {
+  width: 70vw;
+  height: 100%;
+  max-width: 500px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 30px;
+  z-index: 1;
+  opacity: 1;
+}
+
+@keyframes slideLetterUp {
+  0% {
+    transform: translateY(70px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInContent {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

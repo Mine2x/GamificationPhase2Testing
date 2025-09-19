@@ -1,0 +1,282 @@
+// All files mentioned are with respect to the ideaboard foler
+
+
+// IdeaDataCard.tsx 
+    // component constant declaration
+        // const [comments, setComments] = useState<Record<string, any[]>>({});
+
+    // in on effect 
+        // const initialComments: Record<string, any[]> = {};
+
+        // iterate through the comment list and populate comments dictionary
+        // commentsdata.forEach((item) => {
+        //   if (!initialComments[item.IDEABOARD_NAME]) {
+        //     initialComments[item.IDEABOARD_NAME] = [];
+        //   }
+        //   initialComments[item.IDEABOARD_NAME].push(item);
+        // });
+
+        // setComments(initialComments);
+
+// Ideafetchers.ts
+    // add comment fetcher (for serverside + client)
+    // export async function getCommentDataServer(cookieHeader: HeadersInit) {
+    //   const res = await fetch(`${URL}/api/snowflake/ideaboard?type=getideacomment`, {
+    //     method: "POST",
+    //     headers: cookieHeader,
+    //     body: JSON.stringify({
+    //       SqlData: [{ Comment_Name: "%" }],
+    //     }),
+    //   });
+
+    //   if (!res.ok) {
+    //     throw new Error("Failed to fetch comment data");
+    //   }
+    //   const json = await res.json();
+    //   return json.data || [];
+    // }
+
+    // export async function getCommentData(cookieHeader: HeadersInit) {
+    //   const res = await fetch(`${URL}/api/snowflake/ideaboard?type=getideacomment`, {
+    //     method: "POST",
+    //     headers: { "Content-Type": "application/json" },
+    //     body: JSON.stringify({
+    //       SqlData: [{ Comment_Name: "%" }],
+    //     }),
+    //   });
+
+    //   if (!res.ok) {
+    //     throw new Error("Failed to fetch comment data");
+    //   }
+    //   const json = await res.json();
+    //   return json.data || [];
+    // }
+
+
+// IdeaView.tsx
+    // add data hydration before mapping from server-side fetchers to KudoView component
+    // see other hydrated data for reference
+
+    // map out the relevant data in comment list, do not delete!!
+    // commentList = commentListData.map((item: {
+    //   COMMENT_NAME: any;
+    //   IDEABOARD_NAME: any;
+    //   COMMENT_CREATED_DATE: any;
+    //   COMMENT_CREATED_BY: any;
+    //   COMMENT_CREATED_BY_NAME: any;
+    //   COMMENT_AVATAR_FILENAME: any;
+    //   COMMENT_CONTENT: any;
+    //   COMMENT_LIKE_COUNT: any;
+    // }) => (
+    //   {
+    //     COMMENT_NAME: item.COMMENT_NAME,
+    //     IDEABOARD_NAME: item.IDEABOARD_NAME,
+    //     COMMENT_CREATED_DATE: datedisplaysf(item.COMMENT_CREATED_DATE),
+    //     COMMENT_CREATED_BY: item.COMMENT_CREATED_BY,
+    //     COMMENT_CREATED_BY_NAME: item.COMMENT_CREATED_BY_NAME,
+    //     COMMENT_AVATAR_FILENAME: item.COMMENT_AVATAR_FILENAME,
+    //     COMMENT_CONTENT: item.COMMENT_CONTENT,
+    //     COMMENT_LIKE_COUNT: item.COMMENT_LIKE_COUNT
+    //   }
+    // ));
+
+
+// types.ts
+    // export type CommentData = {
+    //   [key: string]: any;
+    // };
+
+    //export interface IdeaViewProps {
+    //  session: Session;
+    //  ideadata: IdeaData[];
+    //  ideacatdata: IdeaCatData[];
+    //  idealikedata: LikeData[];
+    //  commentsdata: CommentData[]; // this added
+    //  userinfo: UserInfo;
+    //  constants: Constants;
+    //}
+
+    // export interface IdeaDataCardProps {
+    //   ideadata: IdeaData[];
+    //   ideacatdata: IdeaCatData[];
+    //   validideacatdata: IdeaCatData[];
+    //   useridealikedata: LikeData[];
+    //   idealikedata: LikeData[];
+    //   commentsdata: CommentData[]; // this added
+    //   userinfo: UserInfo;
+    //   constants: Constants;
+    // }
+
+    //  export type ViewDialogProps = {
+    //   row: any;
+    //   rowsetter: (field: any) => void;
+    //   userinfo: UserInfo;
+    //   idealikedata: Set<string>;
+    //   likestatus: boolean;
+    //   comments: any[] // this added
+    //   catdata: any[];
+    //   validcatdata: any[];
+    // };
+
+
+// ViewIdeaDialog.tsx
+  // !! do note the below component has to be wrapped in mutation function & onsuccess query invalidation
+  // in order for them to work with client side cache, 
+  // see other mutation function in ViewIdeaDialog for reference
+
+  // const handleAddComment = async() => {
+  //   try {
+  //     const res = await fetch("http://localhost:3000/api/snowflake/ideaboard?type=addideacomment", {
+  //       method: "POST",
+  //       headers: { "Content-Type": "application/json" },
+  //       body: JSON.stringify({
+  //         SqlData: [
+  //           {
+  //             // leave Comment_Name empty, it is generated in procedure
+  //             Comment_Name: "",
+  //             IdeaBoard_Name: row.IDEABOARD_NAME,
+  //             Last_Modified_By: userinfo.useremail,
+  //             Comment_Content: comment,
+  //             Comment_Like_Count: "",
+  //           },
+  //         ],
+  //       }),
+  //     });
+  //     if (!res.ok) {
+  //       throw new Error("Failed to add comment");
+  //     }
+  //     // reset comment
+  //     setComment("");
+  //     // refresh the page to reflect the addition
+  //     router.refresh();
+  // } catch (error) {
+  //     console.error("Error adding comment:", error);
+  //   }
+  // }
+
+  // const handleLikeComment = async(comment_name: string) => {
+  //   try {
+  //     const res = await fetch("http://localhost:3000/api/snowflake/ideaboard?type=likeideacomment", {
+  //       method: "PUT",
+  //       headers: { "Content-Type": "application/json" },
+  //       body: JSON.stringify({
+  //         SqlData: [
+  //           {
+  //             Comment_Name: comment_name,
+  //             Comment_Like_By: userinfo.useremail,
+  //             Last_modified_By: userinfo.useremail
+  //           },
+  //         ],
+  //       }),
+  //     });
+  //     if (!res.ok) {
+  //       throw new Error("Failed to like comment");
+  //     }
+  //     // refresh the page to reflect the addition
+  //     router.refresh();
+  //   } catch (error) {
+  //     console.error("Error liking comment:", error);
+  //   }
+  // }
+
+  // const handleDeleteComment = async(comment_name: string) => {
+  //   try {
+  //     const res = await fetch("http://localhost:3000/api/snowflake/ideaboard?type=removecomment", {
+  //       method: "DELETE",
+  //       headers: { "Content-Type": "application/json" },
+  //       body: JSON.stringify({
+  //         SqlData: [
+  //           {
+  //             Comment_Name: comment_name
+  //           },
+  //         ],
+  //       }),
+  //     });
+  //     if (!res.ok) {
+  //       throw new Error("Failed to delete comment");
+  //     }
+  //     // refresh the page to reflect the deletion
+  //     router.refresh();
+  //     // close modal
+  //   } catch (error) {
+  //     console.error("Error deleting comment:", error);
+  //   }
+  // }
+
+
+  // UI comment in ViewIdeaDialog.tsx to display comment data
+    {/* <div className="grid gap-1">
+        <Label htmlFor="Comments" className="mb-2">
+            <span className="text-foreground font-normal">Comments: </span>
+        </Label>
+        <ul className="space-y-2">
+            <li className="flex items-start space-x-2 mb-5">
+            {userinfo.useravatar ? (
+                <img src={`/avatars/${userinfo.useravatar}`} alt={userinfo.username} className="w-8 h-9 rounded-full" />
+            ) : (
+                <User className="w-8 h-9" />
+            )}
+            <div className="flex flex-col w-full">
+                <textarea
+                className="focus:outline-none focus:ring-0 w-full bg-muted text-foreground p-2 rounded-md text-sm"
+                placeholder="Add a comment..."
+                rows={2}
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
+                />
+                <div className="flex justify-end space-x-3 mt-1">
+                <button className="text-xs p-1 hover:bg-muted-foreground rounded-md" onClick={() => setComment("")}>CANCEL</button>
+                <button
+                    className={cn(
+                    "text-xs p-2 rounded-md hover:bg-muted-foreground",
+                    comment !== "" && "bg-opacity-50 bg-muted"
+                    )}
+                    disabled={comment === ""}
+                    onClick={() => handleAddComment()}
+                >
+                    COMMENT
+                </button>
+                </div>
+            </div>
+            </li>
+            {comments === undefined ? null : comments.map((comment, index) => (
+            <li key={index} className="flex items-start space-x-2 mb-5">
+                {comment.COMMENT_AVATAR_FILENAME ? (
+                <img src={`/avatars/${comment.COMMENT_AVATAR_FILENAME}`} alt={"commentuserpic"} className="w-8 h-9 rounded-full" />
+                ) : (
+                <User className="w-8 h-9" />
+                )}
+                <div className="flex flex-col w-full">
+                <div className="flex justify-between items-center">
+                    <div className="flex items-center space-x-2">
+                    <div className="font-bold">{comment.COMMENT_CREATED_BY_NAME}</div>
+                    <div className="text-foreground-muted opacity-60 text-xs">
+                        {formatDate(comment.COMMENT_CREATED_DATE)}
+                    </div>
+                    </div>
+                    
+                    {userinfo.useremail === comment.COMMENT_CREATED_BY && (
+                    <button
+                        className="text-foreground-muted text-xs hover:text-destructive"
+                        onClick={() => handleDeleteComment(comment.COMMENT_NAME)}
+                    >
+                        <BadgeX className="w-4 h-4" />
+                    </button>
+                    )}
+                </div>
+                <div className="text-foreground">{comment.COMMENT_CONTENT}</div>
+                <div className="flex items-center text-foreground text-xs">
+                    <span className="flex items-center space-x-1">
+                    <Heart
+                        className="h-4 w-4 text-gray-500 transition-transform duration-200 hover:scale-115"
+                        onClick={() => handleLikeComment(comment.COMMENT_NAME)}
+                    />
+                    <span>{comment.COMMENT_LIKE_COUNT}</span>
+                    </span>
+                </div>
+                </div>
+            </li>
+            ))}
+        </ul>
+        </div> */}
+

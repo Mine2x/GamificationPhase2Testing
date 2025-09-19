@@ -1,0 +1,737 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@keyframes gradient-move {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 400% 0%;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.8),
+      /* Yellow glow */ inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(255, 107, 107, 0.9),
+      /* Reddish glow */ inset 0 0 30px rgba(255, 255, 255, 0.3);
+  }
+}
+
+@keyframes pulse-scale {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Custom classes to apply these animations.*/
+.highlighted-button {
+  /* Set a large background size so the gradient has room to move */
+  background-size: 400% 100%;
+
+  /* Apply both animations */
+  animation: gradient-move 16s linear infinite,
+    pulse-glow 3s ease-in-out infinite, pulse-scale 3s ease-in-out infinite;
+
+  /* Enhanced hover effect specifically for the highlighted state */
+  /* transition: transform 0.3s ease-in-out, box-shadow 0.3s ease; */
+  transition: all 0.3s ease-in-out;
+
+  /* Optimize for animation performance */
+  will-change: transform, box-shadow;
+}
+
+.highlighted-button:hover {
+  animation: gradient-move 16s linear infinite,
+    pulse-glow 3s ease-in-out infinite;
+  transition: transform 1s;
+  transform: scale(1.15);
+  /* Make the glow more pronounced on hover */
+  box-shadow: 0 0 60px rgba(255, 215, 0, 1),
+    inset 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+/* Custom Dark Variant (shadcn UI) */
+@custom-variant dark (&:is(.dark *));
+
+/* Combined custom properties */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Legacy mobile-prefers-dark fallback */
+/* Root defaults merged with light theme and shadcn defaults */
+:root {
+  /* Radii */
+  --radius: 0.625rem;
+
+  --background-h: 221;
+  --background-s: 9.5%;
+  --background-l: 95.9%;
+
+  --background-main-h: 222;
+  --background-main-s: 47%;
+  --background-main-l: 89%;
+
+  --background-2-h: 2;
+  --background-2-s: 80%;
+  --background-2-l: 49%;
+
+  --background-3-h: 210;
+  --background-3-s: 100%;
+  --background-3-l: 30%;
+
+  --foreground-h: 0;
+  --foreground-s: 0%;
+  --foreground-l: 0%;
+
+  --card-h: 0;
+  --card-s: 0%;
+  --card-l: 100%;
+
+  --card-alt-h: 213;
+  --card-alt-s: 100%;
+  --card-alt-l: 80%;
+
+  --card-foreground-h: 0;
+  --card-foreground-s: 0%;
+  --card-foreground-l: 14.5%;
+
+  --card-alt-foreground-h: 213;
+  --card-alt-foreground-s: 100%;
+  --card-alt-foreground-l: 20.6%;
+
+  --popover-h: 0;
+  --popover-s: 0%;
+  --popover-l: 100%;
+
+  --popover-foreground-h: 0;
+  --popover-foreground-s: 0%;
+  --popover-foreground-l: 14.5%;
+
+  --primary-h: 205;
+  --primary-s: 100%;
+  --primary-l: 20.5%;
+
+  --primary-foreground-h: 205;
+  --primary-foreground-s: 100%;
+  --primary-foreground-l: 98.5%;
+
+  --secondary-h: 0;
+  --secondary-s: 0%;
+  --secondary-l: 97%;
+
+  --secondary-foreground-h: 0;
+  --secondary-foreground-s: 0%;
+  --secondary-foreground-l: 20.5%;
+
+  --muted-h: 0;
+  --muted-s: 0%;
+  --muted-l: 97%;
+
+  --muted-foreground-h: 203;
+  --muted-foreground-s: 22.8%;
+  --muted-foreground-l: 25%;
+
+  --accent-h: 0;
+  --accent-s: 0%;
+  --accent-l: 97%;
+
+  --accent-foreground-h: 0;
+  --accent-foreground-s: 0%;
+  --accent-foreground-l: 0%;
+
+  --destructive-h: 27.3;
+  --destructive-s: 42.5%;
+  --destructive-l: 57.7%;
+
+  --border-h: 0;
+  --border-s: 0%;
+  --border-l: 92.2%;
+
+  --input-h: 0;
+  --input-s: 0%;
+  --input-l: 92.2%;
+
+  --ring-h: 0;
+  --ring-s: 0%;
+  --ring-l: 70.8%;
+
+  --chart-1-h: 0;
+  --chart-1-s: 34.3%;
+  --chart-1-l: 55.6%;
+
+  --chart-2-h: 184.7;
+  --chart-2-s: 19.7%;
+  --chart-2-l: 60%;
+
+  --chart-3-h: 227.4;
+  --chart-3-s: 17.6%;
+  --chart-3-l: 39.8%;
+
+  --chart-4-h: 84.4;
+  --chart-4-s: 22.8%;
+  --chart-4-l: 82.8%;
+
+  --chart-5-h: 70.1;
+  --chart-5-s: 24.4%;
+  --chart-5-l: 76.9%;
+
+  --sidebar-h: 0;
+  --sidebar-s: 0%;
+  --sidebar-l: 98.5%;
+
+  --sidebar-foreground-h: 0;
+  --sidebar-foreground-s: 0%;
+  --sidebar-foreground-l: 14.5%;
+
+  --sidebar-primary-h: 205;
+  --sidebar-primary-s: 100%;
+  --sidebar-primary-l: 20.5%;
+
+  --sidebar-primary-foreground-h: 205;
+  --sidebar-primary-foreground-s: 100%;
+  --sidebar-primary-foreground-l: 98.5%;
+
+  --sidebar-accent-h: 0;
+  --sidebar-accent-s: 0%;
+  --sidebar-accent-l: 97%;
+
+  --sidebar-accent-foreground-h: 0;
+  --sidebar-accent-foreground-s: 0%;
+  --sidebar-accent-foreground-l: 20.5%;
+
+  --sidebar-border-h: 0;
+  --sidebar-border-s: 0%;
+  --sidebar-border-l: 92.2%;
+
+  --sidebar-ring-h: 0;
+  --sidebar-ring-s: 0%;
+  --sidebar-ring-l: 70.8%;
+
+  --positive-metric-h: 120;
+  --positive-metric-s: 100%;
+  --positive-metric-l: 40%;
+
+  --negative-metric-h: 0;
+  --negative-metric-s: 100%;
+  --negative-metric-l: 40%;
+
+  --leaderboard-first-place-bg-h: 54;
+  --leaderboard-first-place-bg-s: 100%;
+  --leaderboard-first-place-bg-l: 90%;
+
+  --leaderboard-second-place-bg-h: 0;
+  --leaderboard-second-place-bg-s: 0%;
+  --leaderboard-second-place-bg-l: 90%;
+
+  --leaderboard-third-place-bg-h: 30;
+  --leaderboard-third-place-bg-s: 100%;
+  --leaderboard-third-place-bg-l: 90%;
+
+  /* Computed colors */
+  --background-main-col: hsl(
+    var(--background-main-h),
+    var(--background-main-s),
+    var(--background-main-l)
+  );
+
+  --background-2-col: hsl(
+    var(--background-2-h),
+    var(--background-2-s),
+    var(--background-2-l)
+  );
+
+  --background-3-col: hsl(
+    var(--background-3-h),
+    var(--background-3-s),
+    var(--background-3-l)
+  );
+
+  --background: hsl(
+    var(--background-h),
+    var(--background-s),
+    var(--background-l)
+  );
+
+  /* define gradient background in background-image */
+  --background-gradient: linear-gradient(
+    135deg,
+    var(--background-main-col),
+    var(--background-main-col),
+    var(--background-2-col),
+    var(--background-3-col),
+    var(--background-3-col)
+  );
+
+  --foreground: hsl(
+    var(--foreground-h),
+    var(--foreground-s),
+    var(--foreground-l)
+  );
+  --foreground-text-shadow: hsla(
+    var(--foreground-h),
+    var(--foreground-s),
+    var(--foreground-l),
+    0.3
+  );
+  --card: hsl(var(--card-h), var(--card-s), var(--card-l));
+  --card-foreground: hsl(
+    var(--card-foreground-h),
+    var(--card-foreground-s),
+    var(--card-foreground-l)
+  );
+  --card-alt: hsl(var(--card-alt-h), var(--card-alt-s), var(--card-alt-l));
+  --card-alt-foreground: hsl(
+    var(--card-alt-foreground-h),
+    var(--card-alt-foreground-s),
+    var(--card-alt-foreground-l)
+  );
+  --popover: hsl(var(--popover-h), var(--popover-s), var(--popover-l));
+  --popover-foreground: hsl(
+    var(--popover-foreground-h),
+    var(--popover-foreground-s),
+    var(--popover-foreground-l)
+  );
+  --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+  --primary-foreground: hsl(
+    var(--primary-foreground-h),
+    var(--primary-foreground-s),
+    var(--primary-foreground-l)
+  );
+  --secondary: hsl(var(--secondary-h), var(--secondary-s), var(--secondary-l));
+  --secondary-foreground: hsl(
+    var(--secondary-foreground-h),
+    var(--secondary-foreground-s),
+    var(--secondary-foreground-l)
+  );
+  --muted: hsl(var(--muted-h), var(--muted-s), var(--muted-l));
+  --muted-foreground: hsl(
+    var(--muted-foreground-h),
+    var(--muted-foreground-s),
+    var(--muted-foreground-l)
+  );
+  --accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --accent-foreground: hsl(
+    var(--accent-foreground-h),
+    var(--accent-foreground-s),
+    var(--accent-foreground-l)
+  );
+  --destructive: hsl(
+    var(--destructive-h),
+    var(--destructive-s),
+    var(--destructive-l)
+  );
+  --border: hsl(var(--border-h), var(--border-s), var(--border-l));
+  --input: hsl(var(--input-h), var(--input-s), var(--input-l));
+  --ring: hsl(var(--ring-h), var(--ring-s), var(--ring-l));
+  --chart-1: hsl(var(--chart-1-h), var(--chart-1-s), var(--chart-1-l));
+  --chart-2: hsl(var(--chart-2-h), var(--chart-2-s), var(--chart-2-l));
+  --chart-3: hsl(var(--chart-3-h), var(--chart-3-s), var(--chart-3-l));
+  --chart-4: hsl(var(--chart-4-h), var(--chart-4-s), var(--chart-4-l));
+  --chart-5: hsl(var(--chart-5-h), var(--chart-5-s), var(--chart-5-l));
+  --sidebar: hsl(var(--sidebar-h), var(--sidebar-s), var(--sidebar-l));
+  --sidebar-foreground: hsl(
+    var(--sidebar-foreground-h),
+    var(--sidebar-foreground-s),
+    var(--sidebar-foreground-l)
+  );
+  --sidebar-primary: hsl(
+    var(--sidebar-primary-h),
+    var(--sidebar-primary-s),
+    var(--sidebar-primary-l)
+  );
+  --sidebar-primary-foreground: hsl(
+    var(--sidebar-primary-foreground-h),
+    var(--sidebar-primary-foreground-s),
+    var(--sidebar-primary-foreground-l)
+  );
+  --sidebar-accent: hsl(
+    var(--sidebar-accent-h),
+    var(--sidebar-accent-s),
+    var(--sidebar-accent-l)
+  );
+  --sidebar-accent-foreground: hsl(
+    var(--sidebar-accent-foreground-h),
+    var(--sidebar-accent-foreground-s),
+    var(--sidebar-accent-foreground-l)
+  );
+
+  --positive-metric: hsl(
+    var(--positive-metric-h),
+    var(--positive-metric-s),
+    var(--positive-metric-l)
+  );
+
+  --negative-metric: hsl(
+    var(--negative-metric-h),
+    var(--negative-metric-s),
+    var(--negative-metric-l)
+  );
+
+  /* for pulsing border in leaderboard */
+  --flamingo-queen-1: #e799ff;
+  --flamingo-queen-2: #f500b4;
+  --flamingo-queen-3: #b70045;
+  --flamingo-queen-4: #661b00;
+
+  --leaderboard-first-place-bg: hsl(
+    var(--leaderboard-first-place-bg-h),
+    var(--leaderboard-first-place-bg-s),
+    var(--leaderboard-first-place-bg-l)
+  );
+
+  --leaderboard-second-place-bg: hsl(
+    var(--leaderboard-second-place-bg-h),
+    var(--leaderboard-second-place-bg-s),
+    var(--leaderboard-second-place-bg-l)
+  );
+
+  --leaderboard-third-place-bg: hsl(
+    var(--leaderboard-third-place-bg-h),
+    var(--leaderboard-third-place-bg-s),
+    var(--leaderboard-third-place-bg-l)
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-h: 227;
+    --background-s: 12.8%;
+    --background-l: 75%;
+
+    /* Dark theme with shadcn */
+    --background: hsl(
+      var(--background-h),
+      var(--background-s),
+      calc(100% - var(--background-l))
+    );
+    --foreground: hsl(
+      var(--foreground-h),
+      var(--foreground-s),
+      calc(100% - var(--foreground-l))
+    );
+    --foreground-text-shadow: hsla(
+      var(--foreground-h),
+      var(--foreground-s),
+      calc(100% - var(--foreground-l)),
+      0.3
+    );
+    --card: hsl(var(--card-h), var(--card-s), calc(100% - var(--card-l)));
+    --card-alt: hsl(
+      var(--card-alt-h),
+      var(--card-alt-s),
+      calc(100% - var(--card-alt-l))
+    );
+    --card-foreground: hsl(
+      var(--card-foreground-h),
+      var(--card-foreground-s),
+      calc(100% - var(--card-foreground-l))
+    );
+    --card-alt-foreground: hsl(
+      var(--card-alt-foreground-h),
+      var(--card-alt-foreground-s),
+      calc(100% - var(--card-alt-foreground-l))
+    );
+    --popover: hsl(
+      var(--popover-h),
+      var(--popover-s),
+      calc(100% - var(--popover-l))
+    );
+    --popover-foreground: hsl(
+      var(--popover-foreground-h),
+      var(--popover-foreground-s),
+      calc(100% - var(--popover-foreground-l))
+    );
+    --primary: hsl(
+      var(--primary-h),
+      var(--primary-s),
+      calc(100% - var(--primary-l))
+    );
+    --primary-foreground: hsl(
+      var(--primary-foreground-h),
+      var(--primary-foreground-s),
+      calc(100% - var(--primary-foreground-l))
+    );
+    --secondary: hsl(
+      var(--secondary-h),
+      var(--secondary-s),
+      calc(100% - var(--secondary-l))
+    );
+    --secondary-foreground: hsl(
+      var(--secondary-foreground-h),
+      var(--secondary-foreground-s),
+      calc(100% - var(--secondary-foreground-l))
+    );
+    --muted: hsl(var(--muted-h), var(--muted-s), calc(100% - var(--muted-l)));
+    --muted-foreground: hsl(
+      var(--muted-foreground-h),
+      var(--muted-foreground-s),
+      calc(100% - var(--muted-foreground-l))
+    );
+    --accent: hsl(
+      var(--accent-h),
+      var(--accent-s),
+      calc(100% - var(--accent-l))
+    );
+    --accent-foreground: hsl(
+      var(--accent-foreground-h),
+      var(--accent-foreground-s),
+      calc(100% - var(--accent-foreground-l))
+    );
+    --destructive: hsl(
+      var(--destructive-h),
+      var(--destructive-s),
+      calc(100% - var(--destructive-l))
+    );
+    --border: hsl(
+      var(--border-h),
+      var(--border-s),
+      calc(100% - var(--border-l))
+    );
+    --input: hsl(var(--input-h), var(--input-s), calc(100% - var(--input-l)));
+    --ring: hsl(var(--ring-h), var(--ring-s), calc(100% - var(--ring-l)));
+    --chart-1: hsl(
+      var(--chart-1-h),
+      var(--chart-1-s),
+      calc(100% - var(--chart-1-l))
+    );
+    --chart-2: hsl(
+      var(--chart-2-h),
+      var(--chart-2-s),
+      calc(100% - var(--chart-2-l))
+    );
+    --chart-3: hsl(
+      var(--chart-3-h),
+      var(--chart-3-s),
+      calc(100% - var(--chart-3-l))
+    );
+    --chart-4: hsl(
+      var(--chart-4-h),
+      var(--chart-4-s),
+      calc(100% - var(--chart-4-l))
+    );
+    --chart-5: hsl(
+      var(--chart-5-h),
+      var(--chart-5-s),
+      calc(100% - var(--chart-5-l))
+    );
+    --sidebar: hsl(
+      var(--sidebar-h),
+      var(--sidebar-s),
+      calc(100% - var(--sidebar-l))
+    );
+    --sidebar-foreground: hsl(
+      var(--sidebar-foreground-h),
+      var(--sidebar-foreground-s),
+      calc(100% - var(--sidebar-foreground-l))
+    );
+    --sidebar-primary: hsl(
+      var(--sidebar-primary-h),
+      var(--sidebar-primary-s),
+      calc(100% - var(--sidebar-primary-l))
+    );
+    --sidebar-primary-foreground: hsl(
+      var(--sidebar-primary-foreground-h),
+      var(--sidebar-primary-foreground-s),
+      calc(100% - var(--sidebar-primary-foreground-l))
+    );
+    --sidebar-accent: hsl(
+      var(--sidebar-accent-h),
+      var(--sidebar-accent-s),
+      calc(100% - var(--sidebar-accent-l))
+    );
+    --sidebar-accent-foreground: hsl(
+      var(--sidebar-accent-foreground-h),
+      var(--sidebar-accent-foreground-s),
+      calc(100% - var(--sidebar-accent-foreground-l))
+    );
+    --positive-metric: hsl(
+      var(--positive-metric-h),
+      var(--positive-metric-s),
+      calc(100% - var(--positive-metric-l))
+    );
+
+    --negative-metric: hsl(
+      var(--negative-metric-h),
+      var(--negative-metric-s),
+      calc(100% - var(--negative-metric-l))
+    );
+
+    /* for pulsing border in leaderboard */
+    --flamingo-queen-1: #e799ff;
+    --flamingo-queen-2: #f500b4;
+    --flamingo-queen-3: #b70045;
+    --flamingo-queen-4: #661b00;
+
+    --leaderboard-first-place-bg: hsl(
+      var(--leaderboard-first-place-bg-h),
+      var(--leaderboard-first-place-bg-s),
+      calc(100% - var(--leaderboard-first-place-bg-l))
+    );
+    --leaderboard-second-place-bg: hsl(
+      var(--leaderboard-second-place-bg-h),
+      var(--leaderboard-second-place-bg-s),
+      calc(100% - var(--leaderboard-second-place-bg-l))
+    );
+    --leaderboard-third-place-bg: hsl(
+      var(--leaderboard-third-place-bg-h),
+      var(--leaderboard-third-place-bg-s),
+      calc(100% - var(--leaderboard-third-place-bg-l))
+    );
+  }
+}
+
+/* ==== Animations used in leaderboard ==== */
+/* Fiery badge */
+@keyframes subtlePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-subtle-pulse {
+  animation: subtlePulse 3s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 5s linear infinite;
+}
+
+/* ==== Animations used in Spin the Wheel */
+.sunburst-rays {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.03) 1deg,
+    rgba(255, 255, 255, 0.08) 2deg,
+    rgba(255, 255, 255, 0.03) 3deg,
+    transparent 4deg,
+    transparent 8deg
+  );
+}
+
+/* Apply base styles via @layer */
+@layer base {
+  /* Your old universal border & outline */
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light dark;
+    min-height: 100vh;
+  }
+  /* Body typography & background/text colors */
+  body {
+    @apply text-foreground font-sans;
+    background-color: var(--background);
+
+    @media (prefers-color-scheme: light) {
+      background-image: var(--background-gradient);
+      background-attachment: fixed;
+      background-color: unset;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+  }
+
+  /* --- Scrollbar Styling --- */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--muted); /* light gray track */
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--muted-foreground); /* dark gray thumb */
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--foreground);
+  }
+}
+
+.debug-outline * {
+  outline: 1px solid red;
+}
+
+.mask-circle {
+  mask-image: radial-gradient(circle at center, transparent 30%, white 31%);
+  -webkit-mask-image: radial-gradient(
+    circle at center,
+    transparent 30%,
+    white 31%
+  );
+}
+
+.go3489369143.go1754112896.tsqd-open-btn-container {
+  position: fixed !important;
+  bottom: 1.5rem !important;
+  left: 1rem !important;
+  right: auto !important;
+  z-index: 9999 !important;
+}
